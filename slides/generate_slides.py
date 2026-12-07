@@ -58,7 +58,7 @@ def build() -> Path:
 
     s = slide("Technical skills in Vietnam’s IT job ads", "RESEARCH DEFENCE • VIETJOBS DATASET")
     text(s, .8, 2.0, 7.2, 2.2, ["Skill demand, experience levels, and co-occurrence", "Exploratory analysis • 2025 collection period • reproducible Python pipeline"], 25)
-    text(s, .8, 4.55, 8.2, .38, ["Lê Bá Phong  •  11247339"], 18, NAVY)
+    text(s, .8, 4.55, 8.2, .38, ["Lê Bá Phong  -  11247339"], 18, NAVY)
     repo_box = text(s, .8, 5.0, 11.6, .38, ["GitHub: https://github.com/CaMapCon26/data_visualization_final_prj"], 14, BLUE)
     repo_box.text_frame.paragraphs[0].runs[0].hyperlink.address = "https://github.com/CaMapCon26/data_visualization_final_prj"
     text(s, .8, 5.72, 11.4, .7, ["Unit of analysis: one job advertisement   |   Evidence describes posted requirements"], 16, GRAY)
