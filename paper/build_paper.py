@@ -337,9 +337,14 @@ def make_pdf(sections: list[dict], tables: dict) -> None:
         font, fontbold = "Paper", "PaperBold"
     else:
         font, fontbold = "Times-Roman", "Times-Bold"
-    title_frame = Frame(margin, page_h-1.85*inch, page_w-2*margin, 1.4*inch, id="title", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
-    col1 = Frame(margin, .48*inch, col_w, page_h-2.0*inch, id="c1", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
-    col2 = Frame(margin+col_w+gap, .48*inch, col_w, page_h-2.0*inch, id="c2", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
+    title_top = page_h-.45*inch
+    title_height = 2.2*inch
+    title_bottom = title_top-title_height
+    first_body_top = title_bottom-.2*inch
+    title_frame = Frame(margin, title_bottom, page_w-2*margin, title_height, id="title", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
+    first_col_height = first_body_top-.48*inch
+    col1 = Frame(margin, .48*inch, col_w, first_col_height, id="c1", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
+    col2 = Frame(margin+col_w+gap, .48*inch, col_w, first_col_height, id="c2", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
     full_col1 = Frame(margin, .48*inch, col_w, page_h-.93*inch, id="c1full", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
     full_col2 = Frame(margin+col_w+gap, .48*inch, col_w, page_h-.93*inch, id="c2full", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
     wide_frame = Frame(margin, .48*inch, page_w-2*margin, page_h-.93*inch, id="wide", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
@@ -363,7 +368,8 @@ def make_pdf(sections: list[dict], tables: dict) -> None:
         s=s.replace("**","<b>",1) if False else s
         s=re.sub(r"\*\*(.+?)\*\*",r"<b>\1</b>",s)
         s=re.sub(r"`([^`]+)`",r"<font name='Paper'>\1</font>",s)
-        s=s.replace("--","- -")
+        # Convert TeX-style doubled hyphens to one mark in the ReportLab fallback.
+        s=s.replace("--","-")
         def math_text(match):
             expr = match.group(1)
             expr = expr.replace(r"\sum", "Σ").replace(r"\rightarrow", "→").replace(r"\chi^2", "χ²")
@@ -459,12 +465,58 @@ def compile_with_latexmk() -> bool:
     if latexmk is None:
         return False
     try:
-        result = subprocess.run([str(latexmk), "-xelatex", "-interaction=nonstopmode", "-halt-on-error", "main.tex"], cwd=PAPER, capture_output=True, text=True, timeout=300)
-    except (OSError, subprocess.TimeoutExpired) as exc:
-        (PAPER/"latexmk_build.log").write_text(str(exc), encoding="utf-8")
+        result = subprocess.run([str(latexmk), "-xelatex", "-interaction=nonstopmode", "-halt-on-error", "main.tex"], cwd=PAPER, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+    except (OSError, subprocess.TimeoutExpired):
         return False
-    (PAPER/"latexmk_build.log").write_text(result.stdout + "\n" + result.stderr, encoding="utf-8")
-    return result.returncode == 0 and OUT_PDF.is_file()
+    generated = PAPER/"main.pdf"
+    if result.returncode != 0 or not generated.is_file():
+        return False
+    shutil.copy2(generated, OUT_PDF)
+    return True
+
+
+def compile_with_xelatex() -> bool:
+    """Compile directly when latexmk is missing or unavailable (e.g. no Perl)."""
+    xelatex_candidates = [shutil.which("xelatex")]
+    bibtex_candidates = [shutil.which("bibtex")]
+    if os.name == "nt":
+        tex_bin = Path(r"C:\Users\admin\AppData\Local\Programs\MiKTeX\miktex\bin\x64")
+        xelatex_candidates.append(str(tex_bin/"xelatex.exe"))
+        bibtex_candidates.append(str(tex_bin/"bibtex.exe"))
+    xelatex = next((Path(p) for p in xelatex_candidates if p and Path(p).is_file()), None)
+    bibtex = next((Path(p) for p in bibtex_candidates if p and Path(p).is_file()), None)
+    if xelatex is None or bibtex is None:
+        return False
+    commands = [
+        [str(xelatex), "-interaction=nonstopmode", "-halt-on-error", "main.tex"],
+        [str(bibtex), "main"],
+        [str(xelatex), "-interaction=nonstopmode", "-halt-on-error", "main.tex"],
+        [str(xelatex), "-interaction=nonstopmode", "-halt-on-error", "main.tex"],
+    ]
+    try:
+        for command in commands:
+            result = subprocess.run(command, cwd=PAPER, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+            if result.returncode != 0:
+                return False
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    generated = PAPER/"main.pdf"
+    if not generated.is_file():
+        return False
+    shutil.copy2(generated, OUT_PDF)
+    return True
+
+
+def clean_tex_build_artifacts() -> None:
+    """Remove temporary TeX products, retaining sources and the deliverable."""
+    for suffix in (".aux", ".bbl", ".blg", ".fdb_latexmk", ".fls", ".log", ".out", ".pdf"):
+        path = PAPER/f"main{suffix}"
+        if path.exists():
+            path.unlink()
+    for name in ("main.synctex.gz", "latexmk_build.log"):
+        path = PAPER/name
+        if path.exists():
+            path.unlink()
 
 
 def build() -> None:
@@ -521,8 +573,10 @@ def build() -> None:
     main += [r"\bibliographystyle{IEEEtran}",r"\bibliography{references}",r"\end{document}"]
     (PAPER/"main.tex").write_text("\n".join(main)+"\n",encoding="utf-8")
     (PAPER/"references.bib").write_text(REF_BIB,encoding="utf-8")
-    if not compile_with_latexmk():
+    compiled = compile_with_latexmk() or compile_with_xelatex()
+    if not compiled:
         make_pdf(sections,tables)
+    clean_tex_build_artifacts()
     print(OUT_PDF)
 
 
