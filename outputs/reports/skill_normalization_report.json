@@ -1,0 +1,16 @@
+{
+  "jobs_total": 716,
+  "jobs_with_one_or_more_parsed_skills": 708,
+  "jobs_without_parsed_skills": 8,
+  "parse_status_counts": {
+    "python_literal_container": 708,
+    "missing": 8
+  },
+  "job_skill_pairs": 5269,
+  "unique_normalized_skills": 1919,
+  "curated_alias_pairs": 582,
+  "case_whitespace_pairs": 1206,
+  "identity_preserved_pairs": 3481,
+  "esco_used": false,
+  "normalization_policy": "NFKC Unicode normalization, whitespace collapse, case-insensitive matching; preserve punctuation. Curated aliases only from configs/skill_aliases.csv. No fuzzy matching and no ESCO mapping."
+}

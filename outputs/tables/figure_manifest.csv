@@ -1,0 +1,15 @@
+﻿figure,format,path
+research_workflow,pdf,outputs\figures\paper\research_workflow.pdf
+research_workflow,png,outputs\figures\slides\research_workflow.png
+sample_flow,pdf,outputs\figures\paper\sample_flow.pdf
+sample_flow,png,outputs\figures\slides\sample_flow.png
+dataset_eda_overview,pdf,outputs\figures\paper\dataset_eda_overview.pdf
+dataset_eda_overview,png,outputs\figures\slides\dataset_eda_overview.png
+top_skills,pdf,outputs\figures\paper\top_skills.pdf
+top_skills,png,outputs\figures\slides\top_skills.png
+role_skill_heatmap,pdf,outputs\figures\paper\role_skill_heatmap.pdf
+role_skill_heatmap,png,outputs\figures\slides\role_skill_heatmap.png
+experience_skill_heatmap,pdf,outputs\figures\paper\experience_skill_heatmap.pdf
+experience_skill_heatmap,png,outputs\figures\slides\experience_skill_heatmap.png
+skill_cooccurrence,pdf,outputs\figures\paper\skill_cooccurrence.pdf
+skill_cooccurrence,png,outputs\figures\slides\skill_cooccurrence.png

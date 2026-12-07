@@ -1,0 +1,11 @@
+﻿decision,role_family,title_count,job_count
+exclude,design,135,270
+exclude,other_non_it,31,34
+exclude,sales,182,306
+include,data_ai,55,76
+include,embedded_game_engineering,3,4
+include,enterprise_software,5,8
+include,it_operations,152,194
+include,qa_testing,38,68
+include,software_development,302,366
+review,unresolved,425,577

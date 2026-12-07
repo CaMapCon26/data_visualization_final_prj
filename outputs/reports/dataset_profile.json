@@ -1,0 +1,924 @@
+{
+  "source": "https://huggingface.co/datasets/dinhieufam/VietJobs",
+  "dataset_license_status": "No separate dataset-specific license/usage terms were verified in the dataset listing; the GitHub repository describes its code repository as MIT, which is not assumed to license the dataset.",
+  "retrieval_date": "2026-12-07",
+  "published_approximate_row_count": 48092,
+  "difference_from_published_approximate_row_count": 0,
+  "published_description": "The published dataset description reports approximately 48,092 postings. The downloaded version has 48,092 rows (difference from that approximate figure: +0); this is a comparison note, not a validation target.",
+  "files": [
+    {
+      "name": "VietJobs.csv",
+      "relative_path": "data\\raw\\vietjobs\\VietJobs.csv",
+      "format": "csv",
+      "size_bytes": 103110903,
+      "sha256": "85862b06fda4e814fe0c1d8622f173d189c92758345f77df16d1232d0c49d477"
+    }
+  ],
+  "python_version": "3.10.11",
+  "pandas_version": "2.3.3",
+  "row_count": 48092,
+  "column_count": 18,
+  "columns": [
+    {
+      "name": "job_title",
+      "dtype": "object"
+    },
+    {
+      "name": "location",
+      "dtype": "object"
+    },
+    {
+      "name": "country",
+      "dtype": "object"
+    },
+    {
+      "name": "qualifications",
+      "dtype": "object"
+    },
+    {
+      "name": "technical_skills",
+      "dtype": "object"
+    },
+    {
+      "name": "soft_skills",
+      "dtype": "object"
+    },
+    {
+      "name": "languages_required",
+      "dtype": "object"
+    },
+    {
+      "name": "experience_required",
+      "dtype": "object"
+    },
+    {
+      "name": "salary",
+      "dtype": "object"
+    },
+    {
+      "name": "contract_type",
+      "dtype": "object"
+    },
+    {
+      "name": "working_hours",
+      "dtype": "object"
+    },
+    {
+      "name": "benefits",
+      "dtype": "object"
+    },
+    {
+      "name": "description",
+      "dtype": "object"
+    },
+    {
+      "name": "requirements_text",
+      "dtype": "object"
+    },
+    {
+      "name": "category",
+      "dtype": "object"
+    },
+    {
+      "name": "salary_min",
+      "dtype": "int64"
+    },
+    {
+      "name": "salary_max",
+      "dtype": "int64"
+    },
+    {
+      "name": "salary_avg",
+      "dtype": "object"
+    }
+  ],
+  "missing_value_total": 50274,
+  "missing_values": [
+    {
+      "column": "job_title",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "location",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "country",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "qualifications",
+      "missing_count": 370,
+      "missing_pct": 0.7693587291025534
+    },
+    {
+      "column": "technical_skills",
+      "missing_count": 6437,
+      "missing_pct": 13.384762538467937
+    },
+    {
+      "column": "soft_skills",
+      "missing_count": 2641,
+      "missing_pct": 5.4915578474590365
+    },
+    {
+      "column": "languages_required",
+      "missing_count": 35796,
+      "missing_pct": 74.43233801879731
+    },
+    {
+      "column": "experience_required",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "salary",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "contract_type",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "working_hours",
+      "missing_count": 4982,
+      "missing_pct": 10.359311319970057
+    },
+    {
+      "column": "benefits",
+      "missing_count": 39,
+      "missing_pct": 0.08109456874324211
+    },
+    {
+      "column": "description",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "requirements_text",
+      "missing_count": 9,
+      "missing_pct": 0.01871413124844049
+    },
+    {
+      "column": "category",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "salary_min",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "salary_max",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "salary_avg",
+      "missing_count": 0,
+      "missing_pct": 0.0
+    }
+  ],
+  "duplicate_full_rows": 385,
+  "duplicate_full_rows_in_it_category": 3,
+  "it_category_candidate_rows": 1906,
+  "it_category_candidate_rows_after_exact_duplicate_removal": 1903,
+  "it_category_missing_technical_skills": 102,
+  "it_category_missing_technical_skills_after_exact_dedup": 101,
+  "it_category_top_titles": [
+    {
+      "value": "Nhân Viên Thiết Kế",
+      "count": 43
+    },
+    {
+      "value": "Thiết kế đồ họa",
+      "count": 30
+    },
+    {
+      "value": "Nhân Viên Thiết Kế Đồ Họa",
+      "count": 27
+    },
+    {
+      "value": "Nhân Viên Kinh Doanh Phần Mềm",
+      "count": 25
+    },
+    {
+      "value": "Nhân Viên Kinh Doanh",
+      "count": 25
+    },
+    {
+      "value": "Nhà phân tích kinh doanh",
+      "count": 23
+    },
+    {
+      "value": "Chuyên Viên Thiết Kế Đồ Họa",
+      "count": 15
+    },
+    {
+      "value": "Chuyên Viên Thiết Kế",
+      "count": 14
+    },
+    {
+      "value": "Project Manager",
+      "count": 12
+    },
+    {
+      "value": "Thực Tập Sinh Thiết Kế Đồ Họa",
+      "count": 11
+    },
+    {
+      "value": "Chuyên Viên Phân Tích Nghiệp Vụ",
+      "count": 10
+    },
+    {
+      "value": "Manual Tester",
+      "count": 9
+    },
+    {
+      "value": "Game Designer",
+      "count": 9
+    },
+    {
+      "value": "Thiết Kế Đồ Họa",
+      "count": 9
+    },
+    {
+      "value": "Thực Tập Sinh Kinh Doanh",
+      "count": 9
+    },
+    {
+      "value": "Java Developer",
+      "count": 9
+    },
+    {
+      "value": "Chủ sở hữu sản phẩm",
+      "count": 8
+    },
+    {
+      "value": "Nhân Viên IT",
+      "count": 8
+    },
+    {
+      "value": "Data Engineer",
+      "count": 8
+    },
+    {
+      "value": "Backend Developer",
+      "count": 7
+    },
+    {
+      "value": "DevOps Engineer",
+      "count": 7
+    },
+    {
+      "value": "Nhà phân tích kinh doanh cao cấp",
+      "count": 6
+    },
+    {
+      "value": "Nhân Viên Thiết Kế Đồ Hoạ",
+      "count": 6
+    },
+    {
+      "value": "Nhân Viên Tester",
+      "count": 6
+    },
+    {
+      "value": "Fullstack Developer",
+      "count": 6
+    }
+  ],
+  "adjacent_category": "kỹ_thuật_điện_điện_tử_viễn_thông",
+  "adjacent_category_candidate_rows": 1236,
+  "adjacent_category_top_titles": [
+    {
+      "value": "Nhân Viên Kỹ Thuật",
+      "count": 53
+    },
+    {
+      "value": "Nhân Viên Kinh Doanh",
+      "count": 38
+    },
+    {
+      "value": "Nhân Viên Kỹ Thuật Điện",
+      "count": 32
+    },
+    {
+      "value": "Kỹ Sư Điện",
+      "count": 27
+    },
+    {
+      "value": "Nhân Viên Cơ Điện",
+      "count": 14
+    },
+    {
+      "value": "Kỹ Sư Cơ Điện",
+      "count": 14
+    },
+    {
+      "value": "Kỹ Thuật Viên Bảo Trì",
+      "count": 13
+    },
+    {
+      "value": "Nhân Viên Bảo Trì Điện",
+      "count": 13
+    },
+    {
+      "value": "Kỹ Sư Tự Động Hóa",
+      "count": 13
+    },
+    {
+      "value": "Nhân Viên Kỹ Thuật Tòa Nhà",
+      "count": 12
+    },
+    {
+      "value": "Nhân Viên Kinh Doanh Dịch Vụ Viễn Thông",
+      "count": 11
+    },
+    {
+      "value": "Nhân Viên Kỹ Thuật Bảo Trì",
+      "count": 10
+    },
+    {
+      "value": "Nhân Viên Kỹ Thuật Viễn Thông",
+      "count": 10
+    },
+    {
+      "value": "Nhân Viên Bảo Trì",
+      "count": 10
+    },
+    {
+      "value": "Kỹ Sư Thiết Kế Điện",
+      "count": 9
+    }
+  ],
+  "likely_identifier_columns": {},
+  "category_top_values": [
+    {
+      "value": "kinh_doanh_bán_hàng_chăm_sóc_khách_hàng",
+      "count": 8276
+    },
+    {
+      "value": "sản_xuất_lao_động_phổ_thông_cơ_khí",
+      "count": 6407
+    },
+    {
+      "value": "marketing_truyền_thông_quảng_cáo_nội_dung",
+      "count": 5950
+    },
+    {
+      "value": "tài_chính_kế_toán_ngân_hàng_bảo_hiểm",
+      "count": 5530
+    },
+    {
+      "value": "du_lịch_nhà_hàng_khách_sạn_dịch_vụ",
+      "count": 4243
+    },
+    {
+      "value": "thiết_kế_nghệ_thuật_giải_trí_truyền_hình_báo_chí",
+      "count": 3465
+    },
+    {
+      "value": "nhân_sự_hành_chính_pháp_chế_tư_vấn",
+      "count": 3276
+    },
+    {
+      "value": "xây_dựng_kiến_trúc_bất_động_sản",
+      "count": 2811
+    },
+    {
+      "value": "công_nghệ_thông_tin_kỹ_thuật_số",
+      "count": 1906
+    },
+    {
+      "value": "logistics_vận_tải_chuỗi_cung_ứng",
+      "count": 1813
+    },
+    {
+      "value": "kỹ_thuật_điện_điện_tử_viễn_thông",
+      "count": 1236
+    },
+    {
+      "value": "giáo_dục_đào_tạo_nghiên_cứu",
+      "count": 1165
+    },
+    {
+      "value": "y_tế_dược_chăm_sóc_sức_khỏe_công_nghệ_sinh_học",
+      "count": 963
+    },
+    {
+      "value": "ngôn_ngữ_dịch_thuật",
+      "count": 384
+    },
+    {
+      "value": "nhóm_nghề_khác",
+      "count": 345
+    },
+    {
+      "value": "nông_nghiệp_năng_lượng_môi_trường",
+      "count": 322
+    }
+  ],
+  "experience_top_values": [
+    {
+      "value": "1 năm",
+      "count": 15372
+    },
+    {
+      "value": "Không yêu cầu",
+      "count": 12345
+    },
+    {
+      "value": "2 năm",
+      "count": 9781
+    },
+    {
+      "value": "3 năm",
+      "count": 5595
+    },
+    {
+      "value": "6 tháng",
+      "count": 2258
+    },
+    {
+      "value": "5 năm",
+      "count": 1934
+    },
+    {
+      "value": "4 năm",
+      "count": 399
+    },
+    {
+      "value": "3 tháng",
+      "count": 142
+    },
+    {
+      "value": "7 năm",
+      "count": 91
+    },
+    {
+      "value": "10 năm",
+      "count": 64
+    },
+    {
+      "value": "8 năm",
+      "count": 34
+    },
+    {
+      "value": "6 năm",
+      "count": 30
+    },
+    {
+      "value": "18 tháng",
+      "count": 19
+    },
+    {
+      "value": "2 tháng",
+      "count": 10
+    },
+    {
+      "value": "9 tháng",
+      "count": 7
+    },
+    {
+      "value": "30 tháng",
+      "count": 5
+    },
+    {
+      "value": "15 năm",
+      "count": 3
+    },
+    {
+      "value": "12 năm",
+      "count": 2
+    },
+    {
+      "value": "8 tháng",
+      "count": 1
+    }
+  ],
+  "location_top_values": [
+    {
+      "value": "hà nội",
+      "count": 18139
+    },
+    {
+      "value": "hồ chí minh",
+      "count": 15311
+    },
+    {
+      "value": "hà đông",
+      "count": 1180
+    },
+    {
+      "value": "bắc ninh",
+      "count": 938
+    },
+    {
+      "value": "đà nẵng",
+      "count": 931
+    },
+    {
+      "value": "hải phòng",
+      "count": 912
+    },
+    {
+      "value": "hà nội, hồ chí minh",
+      "count": 665
+    },
+    {
+      "value": "hưng yên",
+      "count": 655
+    },
+    {
+      "value": "đồng nai",
+      "count": 553
+    },
+    {
+      "value": "tây ninh",
+      "count": 475
+    },
+    {
+      "value": "ninh bình",
+      "count": 439
+    },
+    {
+      "value": "hồ chí minh, hà nội",
+      "count": 285
+    },
+    {
+      "value": "thanh hoá",
+      "count": 194
+    },
+    {
+      "value": "nghệ an",
+      "count": 175
+    },
+    {
+      "value": "gia lai",
+      "count": 175
+    },
+    {
+      "value": "tp vinh",
+      "count": 172
+    },
+    {
+      "value": "phú thọ",
+      "count": 168
+    },
+    {
+      "value": "bắc từ liêm",
+      "count": 168
+    },
+    {
+      "value": "cần thơ",
+      "count": 163
+    },
+    {
+      "value": "thủ đức",
+      "count": 149
+    },
+    {
+      "value": "cầu giấy",
+      "count": 136
+    },
+    {
+      "value": "quảng ninh",
+      "count": 133
+    },
+    {
+      "value": "nam từ liêm",
+      "count": 133
+    },
+    {
+      "value": "thừa thiên huế",
+      "count": 126
+    },
+    {
+      "value": "thái nguyên",
+      "count": 119
+    },
+    {
+      "value": "quận 7",
+      "count": 115
+    },
+    {
+      "value": "bình thạnh",
+      "count": 102
+    },
+    {
+      "value": "vĩnh long",
+      "count": 94
+    },
+    {
+      "value": "lâm đồng",
+      "count": 94
+    },
+    {
+      "value": "an giang",
+      "count": 91
+    },
+    {
+      "value": "hồ chí minh, hồ chí minh",
+      "count": 89
+    },
+    {
+      "value": "khánh hoà",
+      "count": 89
+    },
+    {
+      "value": "nhà bè",
+      "count": 85
+    },
+    {
+      "value": "củ chi",
+      "count": 83
+    },
+    {
+      "value": "đồng tháp",
+      "count": 81
+    },
+    {
+      "value": "đắk lắk",
+      "count": 81
+    },
+    {
+      "value": "đống đa",
+      "count": 75
+    },
+    {
+      "value": "hóc môn",
+      "count": 63
+    },
+    {
+      "value": "nha trang",
+      "count": 62
+    },
+    {
+      "value": "hà nội, hải phòng",
+      "count": 60
+    },
+    {
+      "value": "tân bình",
+      "count": 59
+    },
+    {
+      "value": "bến cát",
+      "count": 58
+    },
+    {
+      "value": "đông anh",
+      "count": 56
+    },
+    {
+      "value": "quận 12",
+      "count": 56
+    },
+    {
+      "value": "quảng ngãi",
+      "count": 53
+    },
+    {
+      "value": "long biên",
+      "count": 53
+    },
+    {
+      "value": "tp nha trang",
+      "count": 52
+    },
+    {
+      "value": "hà nội, hưng yên",
+      "count": 50
+    },
+    {
+      "value": "san francisco",
+      "count": 49
+    },
+    {
+      "value": "tây ninh, hồ chí minh",
+      "count": 49
+    },
+    {
+      "value": "tp buôn ma thuột",
+      "count": 49
+    },
+    {
+      "value": "cà mau",
+      "count": 49
+    },
+    {
+      "value": "bình tân",
+      "count": 48
+    },
+    {
+      "value": "quận 1",
+      "count": 48
+    },
+    {
+      "value": "hà tĩnh",
+      "count": 45
+    },
+    {
+      "value": "biên hoà",
+      "count": 45
+    },
+    {
+      "value": "hà nội, đà nẵng",
+      "count": 45
+    },
+    {
+      "value": "gia lâm",
+      "count": 42
+    },
+    {
+      "value": "quảng trị",
+      "count": 42
+    },
+    {
+      "value": "gò vấp",
+      "count": 41
+    },
+    {
+      "value": "thanh xuân",
+      "count": 39
+    },
+    {
+      "value": "hồ chí minh, đồng nai",
+      "count": 39
+    },
+    {
+      "value": "dĩ an",
+      "count": 38
+    },
+    {
+      "value": "lào cai",
+      "count": 36
+    },
+    {
+      "value": "quận 2",
+      "count": 35
+    },
+    {
+      "value": "đồng nai, hồ chí minh",
+      "count": 33
+    },
+    {
+      "value": "quận 3",
+      "count": 32
+    },
+    {
+      "value": "phú quốc",
+      "count": 31
+    },
+    {
+      "value": "chương mỹ",
+      "count": 31
+    },
+    {
+      "value": "đà lạt",
+      "count": 31
+    },
+    {
+      "value": "bắc ninh, hà nội",
+      "count": 30
+    },
+    {
+      "value": "ba đình",
+      "count": 30
+    },
+    {
+      "value": "hà nội, bắc ninh",
+      "count": 30
+    },
+    {
+      "value": "long khánh",
+      "count": 29
+    },
+    {
+      "value": "tp đà lạt",
+      "count": 28
+    },
+    {
+      "value": "hưng yên, hà nội",
+      "count": 28
+    },
+    {
+      "value": "tân phú",
+      "count": 28
+    },
+    {
+      "value": "hai bà trưng",
+      "count": 27
+    },
+    {
+      "value": "hoà bình",
+      "count": 27
+    },
+    {
+      "value": "new york",
+      "count": 26
+    },
+    {
+      "value": "hoàng mai",
+      "count": 25
+    },
+    {
+      "value": "hạ long",
+      "count": 25
+    },
+    {
+      "value": "quận 10",
+      "count": 25
+    },
+    {
+      "value": "hà nội, ninh bình",
+      "count": 24
+    },
+    {
+      "value": "biên hòa",
+      "count": 24
+    },
+    {
+      "value": "phú nhuận",
+      "count": 23
+    },
+    {
+      "value": "thường tín",
+      "count": 23
+    },
+    {
+      "value": "bình chánh",
+      "count": 21
+    },
+    {
+      "value": "quận 9",
+      "count": 21
+    },
+    {
+      "value": "đà nẵng, hồ chí minh",
+      "count": 21
+    },
+    {
+      "value": "hải phòng, hà nội",
+      "count": 20
+    },
+    {
+      "value": "mỹ hào",
+      "count": 19
+    },
+    {
+      "value": "điện bàn",
+      "count": 19
+    },
+    {
+      "value": "hồ chí minh, quận 7",
+      "count": 19
+    },
+    {
+      "value": "tp phủ lý",
+      "count": 19
+    },
+    {
+      "value": "hà nội, phú thọ",
+      "count": 18
+    },
+    {
+      "value": "quận 7, hồ chí minh",
+      "count": 18
+    },
+    {
+      "value": "hồ chí minh, quận 1",
+      "count": 18
+    },
+    {
+      "value": "hồ chí minh, quận 2",
+      "count": 17
+    },
+    {
+      "value": "hồ chí minh, đà nẵng",
+      "count": 17
+    }
+  ],
+  "technical_skills": {
+    "column": "technical_skills",
+    "non_missing_values": 41655,
+    "representation_counts": {
+      "python_literal": 41534,
+      "missing": 6437,
+      "json": 121
+    },
+    "parseable_container_count": 41655
+  },
+  "technical_skills_samples": [
+    "['Vận hành hệ thống xử lý nước thải', 'Phân tích chất lượng nước thải']",
+    "['HACCP', 'ISO 22000', 'VietGAP', 'GLOBAL GAP']",
+    "['Quản lý quy trình kỹ thuật nông nghiệp', 'Chăm sóc cây trồng', 'Tưới tiêu', 'Phòng trừ sâu bệnh', 'Quản lý ngân sách']",
+    "['Thành thạo MS Office', 'Sử dụng AutoCad cơ bản', 'Đọc hiểu bản vẽ']",
+    "['AutoCAD', 'MS Office', 'SketchUp', 'PVSyst', 'ETAP']"
+  ]
+}

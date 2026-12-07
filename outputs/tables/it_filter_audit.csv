@@ -1,0 +1,11 @@
+﻿stage,row_count,definition
+source_rows,48092,All downloaded rows before transformations
+exact_duplicate_rows_removed,385,Exact full-row duplicates removed globally; first occurrence retained
+unique_clean_rows,47707,Rows remaining after exact full-row deduplication
+adjacent_telecommunications_engineering_holdout,1236,Not included in the primary IT scope
+it_category_candidates_after_dedup,1903,Rows in the dedicated IT category after deduplication
+clear_non_it_titles_excluded,610,High-confidence exclusion rules from job_title
+titles_pending_manual_review,577,Not included in the provisional IT subset until reviewed
+provisional_it_jobs,716,High-confidence IT titles; includes rows with missing skills
+provisional_it_missing_technical_skills,8,Subset with technical_skills missing; retained in job-level descriptive data
+provisional_it_nonmissing_technical_skills,708,Raw field is populated; parsing and empty-list validity remain for Milestone 3
