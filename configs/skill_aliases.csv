@@ -1,0 +1,25 @@
+alias,canonical_skill,rule_reason
+Javascript,JavaScript,Clear capitalization variant
+Typescript,TypeScript,Clear capitalization variant
+NodeJS,Node.js,Standard name variant for Node.js runtime
+Node JS,Node.js,Spacing variant for Node.js runtime
+ReactJS,React,Clear React framework name variant
+React.js,React,Clear React framework name variant
+RESTful APIs,RESTful API,Plural variant of RESTful API skill label
+REST API,RESTful API,Unambiguous REST API name variant
+MSSQL Server,SQL Server,Microsoft SQL Server product name variant
+MS SQL Server,SQL Server,Microsoft SQL Server product name variant
+Microsoft SQL Server,SQL Server,Microsoft SQL Server product name variant
+SQLServer,SQL Server,Spacing variant for SQL Server
+JQuery,jQuery,Clear capitalization variant
+Mysql,MySQL,Clear capitalization variant
+Mongodb,MongoDB,Clear capitalization variant
+Postgresql,PostgreSQL,Clear capitalization variant
+Postgres,PostgreSQL,Common unambiguous PostgreSQL short name
+Css3,CSS,Case variant of CSS3 label
+CSS3,CSS,HTML/CSS version label grouped to base language for skill prevalence
+Html5,HTML,Case variant of HTML5 label
+HTML5,HTML,HTML version label grouped to base markup language for skill prevalence
+K8s,Kubernetes,Common unambiguous Kubernetes short name
+VueJS,Vue.js,Standard name variant for Vue.js framework
+Vue,Vue.js,Common Vue.js framework short name

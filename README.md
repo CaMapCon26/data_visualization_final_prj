@@ -1,6 +1,39 @@
 # Skill Demand and Experience-Level Differences in Vietnam's IT Job Market
 
-**Research project starter — Data Visualization / Individual Research Project**
+**Completed reproducible research project — Data Visualization / Individual Research Project**
+
+## Current implementation status
+
+Milestones 1–5 are implemented: acquisition and profile, cleaning and IT-scope audit, skill parsing/normalization, RQ1–RQ3 analyses, figures, IEEE-style paper, and defence slides. The Hugging Face CLI downloaded `VietJobs.csv` to `data/raw/vietjobs/`. The raw file is intentionally excluded from Git; use the commands below to reproduce it. The generated profile and quality tables are under `outputs/reports/` and `outputs/tables/`.
+
+The analysis uses exact duplicate removal, deterministic row hashes, a conservative title-based IT screen, a manual title-review queue, and separate counts for jobs with usable skill lists. Experience mapping uses the observed source values and the configured cutoffs: no requirement or ≤1 year is Entry-level, >1–3 years Mid-level, and >3 years Senior-level. Raw values remain in the processed data.
+
+The latest full run retained 47,707 unique rows, held out the 1,236-row engineering/telecommunications category, and screened 1,903 deduplicated IT-category rows into 716 provisional inclusions, 610 clear exclusions, and 577 title-review rows. Eight of the included jobs have a missing skill field; 708 jobs have at least one parsed skill and form the main skill-analysis denominator. These yielded 5,269 job–skill pairs and 1,919 normalized skill labels.
+
+The downloaded file contains 48,092 rows and 18 fields, with 385 exact duplicate rows and 50,274 missing cells overall. Python (123/708; 17.37%), Java (118/708; 16.67%), and JavaScript (106/708; 14.97%) are the most frequent skills. Of 1,919 experience-group skill tests, 46 passed expected-count criteria; 1,873 were left untested as sparse. Docker, AWS, and Kubernetes had BH-adjusted p-values below 0.05, with modest Cramér’s V (0.134–0.145). These results describe advertisements in this release and do not establish causal effects or represent the entire labor market.
+
+The project repository states an MIT license for its code, while a separate data-specific license/usage grant has not been verified. Do not infer that the data are MIT-licensed; the redistribution decision remains open until the provider's terms are confirmed.
+
+The course assignment PDF has been inspected. It requires an IEEE conference paper with at most 3,000 main-text words, visual-first defence slides, and reproducible work. Its assessment rubric weights research/methodology (25%), technique understanding (25%), data visualization (30%), and academic writing/presentation/defence (20%).
+
+### Reproduce the full project
+
+Python 3.10 or newer is required. From PowerShell at the project root:
+
+```powershell
+python -m pip install -r requirements.txt
+$env:PYTHONPATH = "src"
+python -m vietjobs_analysis.pipeline --root . --download
+python -m pytest -q
+python paper/check_word_count.py
+python paper/build_paper.py
+python slides/generate_slides.py
+python slides/export_pdf.py
+```
+
+Omit `--download` when the original file is already under `data/raw/vietjobs/`. The loader detects CSV, Parquet, JSON, and JSONL files and excludes hidden Hugging Face cache/metadata files. `--milestone 1` through `5` run individual stages; `all` runs the pipeline end to end. `paper/manuscript.md` is the single manuscript source. `paper/build_paper.py` creates modular IEEEtran LaTeX (`paper/main.tex`, `paper/sections/`, `paper/tables/`, and `paper/references.bib`) from the live analysis tables. When MiKTeX, XeLaTeX, BibTeX, and Perl are available, the builder compiles the IEEEtran PDF; otherwise it creates a two-column ReportLab companion with typeset display equations. XeLaTeX is used to support the Vietnamese dataset text. From `paper/`, compile manually with `latexmk -xelatex main.tex` (requires Perl), or run `xelatex main.tex`, `bibtex main`, then `xelatex main.tex` twice. The compiled report is `paper/ieee_paper.pdf`. Outputs include source profiles, scope and normalization audits, skill tables, statistical tests, frequent itemsets/rules, and vector/PDF plus PNG figures. The word-count script documents its counting scope in `paper/word_count.txt`.
+
+For title adjudication, review `configs/it_title_mapping.csv`. Edit `manual_override` to `include`, `exclude`, or `review`; if you include a title manually, also set `manual_role_family` (for example `software_development`, `it_operations`, `data_ai`, or `qa_testing`). Rerun the pipeline; overrides are matched by exact title and preserved. The main analysis currently excludes 577 ambiguous rows pending this review. `configs/experience_mapping.csv` records the observed raw values and resulting groups.
 
 ## 1. Project overview
 

@@ -1,0 +1,17 @@
+﻿category,source_row_count,scope_status,rationale
+kinh_doanh_bán_hàng_chăm_sóc_khách_hàng,8276,exclude,Outside the initial IT scope
+sản_xuất_lao_động_phổ_thông_cơ_khí,6407,exclude,Outside the initial IT scope
+marketing_truyền_thông_quảng_cáo_nội_dung,5950,exclude,Outside the initial IT scope
+tài_chính_kế_toán_ngân_hàng_bảo_hiểm,5530,exclude,Outside the initial IT scope
+du_lịch_nhà_hàng_khách_sạn_dịch_vụ,4243,exclude,Outside the initial IT scope
+thiết_kế_nghệ_thuật_giải_trí_truyền_hình_báo_chí,3465,exclude,Outside the initial IT scope
+nhân_sự_hành_chính_pháp_chế_tư_vấn,3276,exclude,Outside the initial IT scope
+xây_dựng_kiến_trúc_bất_động_sản,2811,exclude,Outside the initial IT scope
+công_nghệ_thông_tin_kỹ_thuật_số,1906,primary_candidate,Dedicated IT/digital category; job_title still requires review
+logistics_vận_tải_chuỗi_cung_ứng,1813,exclude,Outside the initial IT scope
+kỹ_thuật_điện_điện_tử_viễn_thông,1236,holdout,Adjacent engineering/telecommunications category; excluded from primary scope pending separate title review
+giáo_dục_đào_tạo_nghiên_cứu,1165,exclude,Outside the initial IT scope
+y_tế_dược_chăm_sóc_sức_khỏe_công_nghệ_sinh_học,963,exclude,Outside the initial IT scope
+ngôn_ngữ_dịch_thuật,384,exclude,Outside the initial IT scope
+nhóm_nghề_khác,345,exclude,Outside the initial IT scope
+nông_nghiệp_năng_lượng_môi_trường,322,exclude,Outside the initial IT scope

@@ -1,0 +1,25 @@
+project_name: vietjobs-skill-analysis
+dataset:
+  repository: dinhieufam/VietJobs
+  repository_type: dataset
+  raw_directory: data/raw/vietjobs
+  supported_formats: [csv, parquet, json, jsonl]
+  published_approximate_rows: 48092
+  it_candidate_category: công_nghệ_thông_tin_kỹ_thuật_số
+milestone: 5
+note: IT category is a candidate pool; title mappings are conservative and provisional, while adjacent telecom is held out.
+research_questions:
+  RQ1: Most frequently requested technical skills across the provisional IT role families.
+  RQ2: Differences in technical-skill prevalence across experience groups.
+  RQ3: Technical skills that co-occur in the same job advertisement.
+experience_mapping:
+  entry_max_years: 1
+  mid_max_years: 3
+  rule: no experience required or <=1 year is Entry-level; >1 to 3 years is Mid-level; >3 years is Senior-level.
+analysis:
+  min_support: 0.02
+  max_itemset_length: 3
+  min_confidence: 0.5
+  min_lift: 1.0
+  top_skill_count: 20
+

@@ -1,0 +1,20 @@
+﻿experience_raw,experience_group,years_equivalent,mapping_rule,all_dataset_count,it_candidate_count,provisional_it_count
+1 năm,Entry-level,1.0,<=1_year,15253,437,133
+Không yêu cầu,Entry-level,0.0,no_experience_required,12221,340,79
+2 năm,Mid-level,2.0,>1_to_3_years,9720,478,211
+3 năm,Mid-level,3.0,>1_to_3_years,5545,356,179
+6 tháng,Entry-level,0.5,<=1_year,2244,79,19
+5 năm,Senior-level,5.0,>3_years,1921,123,46
+4 năm,Senior-level,4.0,>3_years,398,64,40
+3 tháng,Entry-level,0.25,<=1_year,141,4,0
+7 năm,Senior-level,7.0,>3_years,90,7,3
+10 năm,Senior-level,10.0,>3_years,63,1,0
+8 năm,Senior-level,8.0,>3_years,34,3,2
+6 năm,Senior-level,6.0,>3_years,30,7,2
+18 tháng,Mid-level,1.5,>1_to_3_years,19,2,1
+2 tháng,Entry-level,0.16666666666666666,<=1_year,10,1,0
+9 tháng,Entry-level,0.75,<=1_year,7,0,0
+30 tháng,Mid-level,2.5,>1_to_3_years,5,1,1
+15 năm,Senior-level,15.0,>3_years,3,0,0
+12 năm,Senior-level,12.0,>3_years,2,0,0
+8 tháng,Entry-level,0.6666666666666666,<=1_year,1,0,0
