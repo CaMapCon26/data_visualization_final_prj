@@ -1,0 +1,11 @@
+\section{Related Work}
+
+Job-ad research spans employer-level comparisons and automated skill identification. Deming and Kahn categorized phrases in professional vacancies and showed that stated skills vary across firms and markets \cite{deming}. Their U.S. professional postings and employer/outcome measures differ from the Vietnamese, skill-list-based descriptive design here.
+
+Khaouja, Kassou, and Ghogho reviewed 108 studies, grouping approaches by skill bases, extraction methods, granularity, and application \cite{survey}. Results depend on whether skills are extracted from free text, a lexicon, or supplied annotations. VietJobs already provides \texttt{technical\_skills} as serialized lists. This project parses those labels and uses explicit aliases; it neither extracts implicit skills from descriptions nor benchmarks an NLP recognizer.
+
+Liu et al. used 65 million UK postings to build skill co-occurrence networks; their data-driven clusters did not necessarily match expert taxonomies \cite{cooccurrence}. This motivates examining job-level bundles separately from marginal frequency. The current study uses thresholded frequent itemsets, not their network-community or temporal methods, and its smaller sample cannot support comparable scale claims.
+
+The VietJobs paper introduces the corpus and evaluates category classification and salary estimation \cite{vietjobs}. This study instead examines structured skills and experience in a provisional IT subset. It claims no novelty for the data or algorithms; its contribution is the auditable screening and reproducible descriptive analysis.
+
+Because these studies use different regions, platforms, occupations, periods, and taxonomies, their rankings are not direct benchmarks. They motivate this study's focus on category noise and VietJobs' supplied skill lists.

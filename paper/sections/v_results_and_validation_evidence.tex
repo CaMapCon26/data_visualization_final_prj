@@ -1,0 +1,85 @@
+\section{Results and Validation Evidence}
+
+\subsection{RQ1: Overall skills and role profiles}
+
+The 708 eligible ads yield 5,269 job--skill pairs and 1,919 labels. Python ranks first (123 ads, 17.37\%), followed by Java (118, 16.67\%), JavaScript (106, 14.97\%), and Git (105, 14.83\%). Docker and MySQL each occur in 91 ads (12.85\%). Fig. 4 uses the shared denominator; Table V gives the leading five. Rates are ad prevalence, not mention counts.
+
+\begin{figure}[!htbp]
+
+\centering
+
+\includegraphics[width=\columnwidth]{figures/top_skills.pdf}
+
+\caption{Twenty most requested normalized skills among 708 eligible advertisements; labels show prevalence and count/denominator.}
+
+\label{fig:top_skills}
+
+\end{figure}
+
+\input{tables/top_skills.tex}
+
+The sample contains 366 software-development, 194 IT-operations, 76 data/AI, 68 QA/testing, eight enterprise-software, and four embedded/game ads. Among 74 eligible data/AI ads, Python appears in 39 (52.70\%) and SQL in 31 (41.89\%). Fig. 5 uses within-role denominators; small families remain descriptive.
+
+Java leads software development (94/366, 25.68\%), followed by Git (93/366, 25.41\%) and JavaScript (92/366, 25.14\%). Kubernetes leads IT operations (32/188, 17.02\%); SQL leads QA (15/68, 22.06\%). Tiny families expose vocabulary noise: embedded/game has separate \texttt{C/C++} labels, and enterprise software includes spreadsheet functions. These are not standardized concepts.
+
+\begin{figure}[!htbp]
+
+\centering
+
+\includegraphics[width=\columnwidth]{figures/role_skill_heatmap.pdf}
+
+\caption{Leading-skill prevalence by title-derived IT role family, using skill-bearing ads within each family.}
+
+\label{fig:role_skill_heatmap}
+
+\end{figure}
+
+\subsection{RQ2: Experience patterns and statistical results}
+
+Table VI gives denominators. JavaScript leads Entry (35/224, 15.63\%), Python Mid (82/391, 20.97\%), and Java Senior (18/93, 19.35\%). Table VII lists each group's top three; rankings alone do not establish differences.
+
+\input{tables/experience.tex}
+
+\input{tables/top_experience.tex}
+
+\begin{figure}[!htbp]
+
+\centering
+
+\includegraphics[width=\columnwidth]{figures/experience_skill_heatmap.pdf}
+
+\caption{Overall top-skill prevalence across mapped experience groups; column labels give group denominators.}
+
+\label{fig:experience_skill_heatmap}
+
+\end{figure}
+
+Only 46 of 1,919 comparisons pass the expected-count screen; 1,873 are too sparse for asymptotic inference. Docker, AWS, and Kubernetes have BH-adjusted p-values below .05 (Table VIII). Chi-square, raw p, adjusted p, and V are respectively: Docker, 14.654, .000658, .0151, .144; AWS, 14.910, .000579, .0151, .145; Kubernetes, 12.733, .001718, .0263, .134. Effects are modest and conditional on title and count screens.
+
+Docker rates are 5.80\%, 16.37\%, and 15.05\% across Entry, Mid, and Senior; AWS rates are 1.34\%, 8.95\%, and 9.68\%; Kubernetes rates are 4.02\%, 12.53\%, and 7.53\%. These are different ads, not worker trajectories; significance does not imply a large effect.
+
+\input{tables/tests.tex}
+
+\subsection{RQ3: Co-occurrence}
+
+At support .02 (15 ads), maximum length three, confidence .50, and lift 1.0, FP-Growth returns 204 itemsets and 150 rules. Table IX shows three high-lift examples. Docker and Grafana lead to Prometheus in 15/708 ads (support .0212, confidence .9375, lift 41.48); the antecedent occurs in 16 ads. RabbitMQ leads to Kafka in 17 ads (confidence .773, lift 18.24). Azure leads to AWS and Docker in 16 ads (confidence .640, lift 16.78). Fig. 7 displays undirected pairs; the table contains directed rules. Neither proves causality.
+
+Confidence .9375 means 15 of 16 Docker-and-Grafana ads also list Prometheus. Lift compares this with Prometheus' low baseline rate, so the small count matters. The network shows selected pairs, not all 1,919 labels.
+
+\input{tables/rules.tex}
+
+\begin{figure}[!htbp]
+
+\centering
+
+\includegraphics[width=\columnwidth]{figures/skill_cooccurrence.pdf}
+
+\caption{Selected frequent skill co-occurrences; edge width reflects job count and edge labels show lift.}
+
+\label{fig:skill_cooccurrence}
+
+\end{figure}
+
+\subsection{Cross-checks}
+
+Pipeline audit counts reconcile across filtering, experience groups, prevalence tables, tests, and rules. Figures are generated from those same tables. A final cross-check found no discrepancy in the reported headline results.

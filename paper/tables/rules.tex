@@ -1,0 +1,15 @@
+\begin{table}[!htbp]
+\centering
+\caption{Selected high-lift rules with supporting counts and configured measures. Rules are descriptive, not causal.}
+\label{tab:rules}
+\scriptsize
+\begin{tabularx}{\columnwidth}{Xrrrr}
+\toprule
+Rule (antecedent -> consequent) & Count & Support & Confidence & Lift \\
+\midrule
+Docker | Grafana -> Prometheus & 15 & 0.0212 & 0.938 & 41.48 \\
+RabbitMQ -> Kafka & 17 & 0.0240 & 0.773 & 18.24 \\
+Azure -> AWS | Docker & 16 & 0.0226 & 0.640 & 16.78 \\
+\bottomrule
+\end{tabularx}
+\end{table}

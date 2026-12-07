@@ -1,0 +1,79 @@
+\section{Methodology}
+
+\subsection{Workflow and preprocessing}
+
+Fig. 2 summarizes acquisition, EDA, deduplication, title screening, analysis, and reporting. Before transformation the pipeline records file digest, software versions, schema, nulls, duplicates, and raw-value frequencies. It removes 385 exact full-row duplicates, keeping the first and leaving 47,707 rows; no complete-case deletion is used. Source fields are retained with a deterministic hash key and audit columns.
+
+\begin{figure}[!htbp]
+
+\centering
+
+\includegraphics[width=\columnwidth]{figures/research_workflow.pdf}
+
+\caption{Study workflow from source acquisition and EDA through title screening, skill analysis, validation, and reporting.}
+
+\label{fig:research_workflow}
+
+\end{figure}
+
+The dedicated IT category defines the candidate pool (1,903 deduplicated ads). Ordered title rules provisionally include explicit software, data/AI, QA, operations/support, embedded/game, and enterprise-software roles; clear sales, design, and other non-IT titles are excluded. Ambiguous and unmatched titles go to review. The result is 716 included, 610 excluded, and 577 for review. The adjacent telecom/electronics category (1,236 rows) is held out because its titles mix telecom and general engineering. These are heuristics, not human-verified labels.
+
+\input{tables/filtering.tex}
+
+\begin{figure}[!htbp]
+
+\centering
+
+\includegraphics[width=\columnwidth]{figures/sample_flow.pdf}
+
+\caption{Observed row counts through exact deduplication and title-based IT screening. The candidate-category branches separate provisional inclusion, clear exclusion, and manual review.}
+
+\label{fig:sample_flow}
+
+\end{figure}
+
+Eight of 716 provisional ads lack a skill field; the other 708 have at least one parsed skill. Table IV gives all-job role counts, while role prevalence uses only skill-bearing ads within each family.
+
+\input{tables/roles.tex}
+
+\subsection{Experience and skill normalization}
+
+Experience strings were mapped from observed values: \texttt{Không yêu cầu} to zero years, months to fractional years, and years to their numeric value. Entry is no requirement or at most one year; Mid is more than one through three; Senior is above three. The raw string remains available. Selected ads yield 224, 391, and 93 skill-bearing jobs in these groups; no selected value is Unknown. These operational cutoffs do not define universal seniority.
+
+The parser uses \texttt{json.loads} or safe \texttt{ast.literal\_eval}, never arbitrary code execution, to flatten observed list/dictionary containers. Labels receive Unicode NFKC normalization, whitespace collapse, and case-insensitive matching; punctuation in \texttt{C++}, \texttt{C\#}, \texttt{.NET}, \texttt{Node.js}, and \texttt{CI/CD} is preserved. Only configured aliases are merged; other labels keep their frequent spelling. Duplicate normalized skills count once per job.
+
+Of 5,269 job--skill pairs, 582 (11.05\%) use curated aliases, 1,206 (22.89\%) case/whitespace normalization, and 3,481 (66.07\%) preserve the source label. They yield 1,919 distinct labels. These shares measure processing paths, not accuracy. ESCO is not applied because no validated versioned crosswalk was established; unmatched labels remain. Parsing audits and the full dictionary are saved.
+
+\subsection{Frequency and prevalence (RQ1)}
+
+For each skill, prevalence is its share among 708 eligible ads. A label counts once per ad, not once per mention. Table V reports the leaders.
+
+\subsection{FP-Growth and association rules (RQ3)}
+
+Each eligible ad becomes a transaction of unique labels. FP-Growth mines conditional pattern bases from a prefix tree without Apriori's level-wise candidate generation \cite{fpgrowth}. The implementation uses \texttt{mlxtend} \cite{mlxtend}; runtime was not benchmarked, so no speed advantage is claimed.
+
+Support is the share of ads containing an itemset. For a rule A to B, confidence is the share of A-ads that also contain B; lift divides that confidence by B's prevalence. Lift above one indicates co-occurrence beyond the baseline, not causation.
+
+Thresholds are support .02, maximum length three, confidence .50, and lift 1.0. At this sample size, support .02 requires at least 15 ads. Thresholds were not outcome-tuned, and no sensitivity analysis was run.
+
+\subsection{Experience comparisons, tests, and validation (RQ2)}
+
+Each skill has a 2-by-3 presence/absence table across Entry, Mid, and Senior. The null is independence of skill presence and experience; the alternative is that at least one group differs. Pearson's statistic is:
+
+\begin{equation}
+\chi^2 = \sum_{i,j}\frac{(O_{ij}-E_{ij})^2}{E_{ij}}
+\label{eq:chi_square}
+\end{equation}
+
+Here, O and E are observed and expected counts. The approximation uses a two-sided .05 threshold and requires adequate expected counts.
+
+Following Cochran, retain tests only when no expected cell is below one and at most 20\% are below five \cite{cochran}. Cramer's V summarizes association magnitude \cite{cramer}:
+
+\begin{equation}
+V = \sqrt{\frac{\chi^2}{n\min(r-1,c-1)}}
+\label{eq:cramers_v}
+\end{equation}
+
+BH adjusts the 46 admissible p-values \cite{bh}; the 1,873 sparse skills receive no asymptotic or replacement test. SciPy calculates chi-square values \cite{scipy}.
+
+Validation is computational, not predictive: checks cover schema uniqueness, parsing, job-skill uniqueness, filters, denominators, assumptions, and support. Six test modules cover loading, parsing, normalization, scope, preprocessing, and metrics; all 11 tests pass. No classifier is specified, so no split or prediction metrics are appropriate. Rules lack an independent holdout, and title rules have no human-labeled reference set.

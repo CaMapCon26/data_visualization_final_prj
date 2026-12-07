@@ -1,0 +1,5 @@
+Word count: 2,620
+Includes: abstract, section/subsection headings, body prose, index terms, and figure/table captions.
+Excludes: title/author block, table cell text, display/inline equations, and references.
+Assignment limit: 3,000 main-text words; this revision prioritizes concise coverage.
+Source counted: manuscript.md.

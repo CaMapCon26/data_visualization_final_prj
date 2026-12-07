@@ -1,0 +1,35 @@
+\section{Dataset and Exploratory Data Analysis}
+
+\subsection{Source and unit of analysis}
+
+The source is Hugging Face repository \texttt{dinhieufam/VietJobs}; \texttt{VietJobs.csv} was retrieved on 2026-12-07. The 103,110,903-byte file's SHA-256 is recorded in the profile. The paper/repository describe 48,092 records collected July--October 2025; the local file also loaded as 48,092 rows. This agreement is a consistency check, not proof of completeness. Each row is one ad. With no source ID, a hash of ordered source fields identifies unchanged rows but not edited reposts.
+
+\subsection{Structure and analysis fields}
+
+The 18-field schema has 16 object columns and two \texttt{int64} columns, \texttt{salary\_min} and \texttt{salary\_max}; \texttt{salary\_avg} is object typed. Table I lists all fields with their observed types and role in this study. Title and category define scope; skills and experience support RQ1--RQ3; location supports coverage EDA. Other source fields are retained and audited but are not used to infer technical-skill demand.
+
+Loaded types do not guarantee consistent semantics: object fields include serialized lists and prose. Skill representation is profiled before parsing. Unused source fields remain in cleaned records for later questions.
+
+\input{tables/schema.tex}
+
+\subsection{Completeness, distributions, and data-quality decisions}
+
+There are 50,274 null cells. Table II lists the seven fields with nulls; the other 11 have no pandas nulls. Missingness is field-specific, not a reason for complete-case deletion. Eight of 716 selected IT ads lack \texttt{technical\_skills}; they remain in the job sample but not skill denominators. No values are imputed. Language, soft-skill, qualifications, and working-hours fields are retained but outside the RQs. Across the full dataset, non-null skill fields contain 41,534 Python-literal containers and 121 JSON containers; all were parseable during profiling.
+
+\input{tables/missing.tex}
+
+Fig. 1 combines missingness with category, raw-experience, and raw-location distributions. All rows have a category, with 16 observed values; the IT-labelled category contributes 1,906 raw ads (about 4.0\%) but is not a clean occupational label. Nineteen experience strings occur; the most common are \texttt{1 năm} (15,372), \texttt{Không yêu cầu} (12,345), \texttt{2 năm} (9,781), and \texttt{3 năm} (5,595). The 984 raw location strings are led by \texttt{hà nội} (18,139) and \texttt{hồ chí minh} (15,311); combined locations and administrative labels mean these are not normalized province totals.
+
+\begin{figure*}[!htbp]
+
+\centering
+
+\includegraphics[width=\textwidth]{figures/dataset_eda_overview.pdf}
+
+\caption{Dataset exploration: field-level missing cells, most frequent source categories, raw experience values, and raw location strings. Missing labels are nulls, not zero or blank strings.}
+
+\label{fig:dataset_eda_overview}
+
+\end{figure*}
+
+Salary is not analyzed: \texttt{salary\_avg} mixes values such as \texttt{Thoả thuận} and currency strings, while \texttt{salary\_min} and \texttt{salary\_max} contain zero in about 28.6\% of rows without formal nulls. The local schema does not establish units or zero semantics, so a histogram would require unsupported assumptions.

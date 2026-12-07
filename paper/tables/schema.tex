@@ -1,0 +1,30 @@
+\begin{table*}[!tp]
+\centering
+\caption{Complete observed 18-field VietJobs schema and each field's role in this study.}
+\label{tab:schema}
+\scriptsize
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Field (type) & Observed use in this study \\
+\midrule
+job\_title (object) & Title-based inclusion and provisional role family \\
+location (object) & Descriptive source-coverage EDA \\
+country (object) & Retained source field; not used in primary analysis \\
+qualifications (object) & Profiled but outside the primary research questions \\
+technical\_skills (object) & Parsed skill labels for RQ1-RQ3 \\
+soft\_skills (object) & Profiled but outside the primary research questions \\
+languages\_required (object) & Profiled but outside the primary research questions \\
+experience\_required (object) & Raw input for experience grouping and RQ2 \\
+salary (object) & Quality check only; mixed salary representation \\
+contract\_type (object) & Retained source field; not used in primary analysis \\
+working\_hours (object) & Profiled but outside the primary research questions \\
+benefits (object) & Profiled but outside the primary research questions \\
+description (object) & Retained source field; not mined for implicit skills \\
+requirements\_text (object) & Profiled but outside the primary research questions \\
+category (object) & Candidate pool and source-category EDA \\
+salary\_min (int64) & Quality check only; zero semantics unresolved \\
+salary\_max (int64) & Quality check only; zero semantics unresolved \\
+salary\_avg (object) & Quality check only; mixed display strings \\
+\bottomrule
+\end{tabularx}
+\end{table*}
